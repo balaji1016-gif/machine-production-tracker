@@ -1,0 +1,20 @@
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Java / Maven / Gradle / Build outputs
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

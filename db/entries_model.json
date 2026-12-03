@@ -1,0 +1,205 @@
+{
+  "ModelName": "untitled-1",
+  "ModelMetadata": {
+    "Author": "",
+    "DateCreated": "Dec 03, 2026, 07:20 PM",
+    "DateLastModified": "Dec 03, 2026, 07:50 PM",
+    "Description": "",
+    "AWSService": "Amazon DynamoDB",
+    "Version": "3.0",
+    "Project": "drafts"
+  },
+  "DataModel": [
+    {
+      "TableName": "Entries",
+      "KeyAttributes": {
+        "PartitionKey": {
+          "AttributeName": "PK",
+          "AttributeType": "S"
+        },
+        "SortKey": {
+          "AttributeName": "SK",
+          "AttributeType": "S"
+        }
+      },
+      "NonKeyAttributes": [
+        {
+          "AttributeName": "entryId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "machineId",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "shiftDate",
+          "AttributeType": "S"
+        },
+        {
+          "AttributeName": "hour",
+          "AttributeType": "N"
+        },
+        {
+          "AttributeName": "producedQty",
+          "AttributeType": "N"
+        },
+        {
+          "AttributeName": "rejectedQty",
+          "AttributeType": "N"
+        }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "entryId-index",
+          "KeyAttributes": {
+            "PartitionKey": {
+              "AttributeName": "entryId",
+              "AttributeType": "S"
+            }
+          },
+          "Projection": {
+            "ProjectionType": "ALL"
+          }
+        }
+      ],
+      "TableData": [
+        {
+          "PK": {
+            "S": "IMM-01#2026-12-04"
+          },
+          "SK": {
+            "S": "08"
+          },
+          "entryId": {
+            "S": "entry-01"
+          },
+          "machineId": {
+            "S": "IMM-01"
+          },
+          "shiftDate": {
+            "S": "2026-12-04"
+          },
+          "hour": {
+            "N": "8"
+          },
+          "producedQty": {
+            "N": "120"
+          },
+          "rejectedQty": {
+            "N": "4"
+          }
+        },
+        {
+          "PK": {
+            "S": " IMM-01#2026-12-04"
+          },
+          "SK": {
+            "S": "09"
+          },
+          "entryId": {
+            "S": "entry-02"
+          },
+          "machineId": {
+            "S": "IMM-01"
+          },
+          "shiftDate": {
+            "S": "2026-12-04"
+          },
+          "hour": {
+            "N": "9"
+          },
+          "producedQty": {
+            "N": "135"
+          },
+          "rejectedQty": {
+            "N": "2"
+          }
+        },
+        {
+          "PK": {
+            "S": " IMM-02#2026-12-04"
+          },
+          "SK": {
+            "S": "08"
+          },
+          "entryId": {
+            "S": "entry-03"
+          },
+          "machineId": {
+            "S": "IMM-02"
+          },
+          "shiftDate": {
+            "S": "2026-12-04"
+          },
+          "hour": {
+            "N": "8"
+          },
+          "producedQty": {
+            "N": "100"
+          },
+          "rejectedQty": {
+            "N": "6"
+          }
+        },
+        {
+          "PK": {
+            "S": " IMM-02#2026-12-04"
+          },
+          "SK": {
+            "S": "10"
+          },
+          "entryId": {
+            "S": "entry-04"
+          },
+          "machineId": {
+            "S": "IMM-02"
+          },
+          "shiftDate": {
+            "S": "2026-12-04"
+          },
+          "hour": {
+            "N": "10"
+          },
+          "producedQty": {
+            "N": "115"
+          },
+          "rejectedQty": {
+            "N": "3"
+          }
+        },
+        {
+          "PK": {
+            "S": " IMM-03#2026-12-04"
+          },
+          "SK": {
+            "S": "11"
+          },
+          "entryId": {
+            "S": "entry-05"
+          },
+          "machineId": {
+            "S": "IMM-03"
+          },
+          "shiftDate": {
+            "S": "2026-12-04"
+          },
+          "hour": {
+            "N": "11"
+          },
+          "producedQty": {
+            "N": "145"
+          },
+          "rejectedQty": {
+            "N": "5"
+          }
+        }
+      ],
+      "DataAccess": {
+        "MySql": {}
+      },
+      "SampleDataFormats": {},
+      "BillingMode": "PAY_PER_REQUEST",
+      "DateLastModified": "Dec 03, 2026, 07:50 PM"
+    }
+  ]
+}

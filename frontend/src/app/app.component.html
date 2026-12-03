@@ -1,0 +1,123 @@
+<div class="page">
+  <header class="header">
+    <h1>Machine Production Tracker</h1>
+    <p class="subtitle">Hourly production &amp; rejection tracking (IMM-01 to IMM-03)</p>
+  </header>
+
+  <div *ngIf="statusMessage" class="alert alert-success">{{ statusMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-error">{{ errorMessage }}</div>
+
+  <section class="card">
+    <h2>Filter Entries</h2>
+    <div class="row">
+      <div class="field">
+        <label for="filterMachine">Machine</label>
+        <select id="filterMachine" [(ngModel)]="filterMachineId" (change)="loadEntries()">
+          <option *ngFor="let m of machines" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="filterDate">Shift Date</label>
+        <input id="filterDate" type="date" [(ngModel)]="filterShiftDate" (change)="loadEntries()" />
+      </div>
+
+      <div class="field align-end">
+        <button type="button" class="btn btn-secondary" (click)="loadEntries()" [disabled]="loading">
+          {{ loading ? 'Loading...' : 'Refresh' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid">
+    <div class="summary-box">
+      <span class="summary-label">Produced Qty</span>
+      <span class="summary-value">{{ totalProduced }}</span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label">Rejected Qty</span>
+      <span class="summary-value">{{ totalRejected }}</span>
+    </div>
+    <div class="summary-box">
+      <span class="summary-label">Net Good Qty</span>
+      <span class="summary-value">{{ netGoodQty }}</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>{{ editingEntryId ? 'Edit Entry (' + editingEntryId + ')' : 'Add Hourly Entry' }}</h2>
+    <form (ngSubmit)="onSubmit()" #entryForm="ngForm">
+      <div class="row">
+        <div class="field">
+          <label for="machineId">Machine ID</label>
+          <select id="machineId" name="machineId" [(ngModel)]="formEntry.machineId" required>
+            <option *ngFor="let m of machines" [value]="m">{{ m }}</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="shiftDate">Shift Date</label>
+          <input id="shiftDate" name="shiftDate" type="date" [(ngModel)]="formEntry.shiftDate" required />
+        </div>
+
+        <div class="field">
+          <label for="hour">Hour (0–23)</label>
+          <input id="hour" name="hour" type="number" min="0" max="23" [(ngModel)]="formEntry.hour" required />
+        </div>
+
+        <div class="field">
+          <label for="producedQty">Produced Qty</label>
+          <input id="producedQty" name="producedQty" type="number" min="0" [(ngModel)]="formEntry.producedQty" required />
+        </div>
+
+        <div class="field">
+          <label for="rejectedQty">Rejected Qty</label>
+          <input id="rejectedQty" name="rejectedQty" type="number" min="0" [(ngModel)]="formEntry.rejectedQty" required />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" [disabled]="submitting || entryForm.invalid">
+          {{ submitting ? 'Saving...' : (editingEntryId ? 'Update Entry' : 'Create Entry') }}
+        </button>
+        <button *ngIf="editingEntryId" type="button" class="btn btn-secondary" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Entries for {{ filterMachineId }} on {{ filterShiftDate }}</h2>
+
+    <p *ngIf="loading" class="muted">Loading entries...</p>
+    <p *ngIf="!loading && entries.length === 0" class="muted">No entries found for this machine and shift date.</p>
+
+    <table *ngIf="!loading && entries.length > 0" class="table">
+      <thead>
+      <tr>
+        <th>Hour</th>
+        <th>Produced</th>
+        <th>Rejected</th>
+        <th>Net Good</th>
+        <th>Entry ID</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let item of entries">
+        <td>{{ item.hour }}:00</td>
+        <td>{{ item.producedQty }}</td>
+        <td>{{ item.rejectedQty }}</td>
+        <td>{{ item.producedQty - item.rejectedQty }}</td>
+        <td class="mono">{{ item.entryId }}</td>
+        <td class="action-cell">
+          <button type="button" class="btn btn-sm btn-secondary" (click)="startEdit(item)">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" (click)="deleteEntry(item)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
